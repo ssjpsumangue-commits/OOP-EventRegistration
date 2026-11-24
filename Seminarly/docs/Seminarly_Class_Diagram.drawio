@@ -1,0 +1,178 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<mxfile host="app.diagrams.net" modified="2026-11-24T02:02:28Z" agent="ChatGPT" version="24.7.17" type="device">
+  <diagram id="class-diagram" name="Class Diagram">
+    <mxGraphModel dx="1400" dy="900" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="2200" pageHeight="2050" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title" vertex="1" parent="1" value="&lt;b&gt;SEMINARLY — CLASS DIAGRAM&lt;/b&gt;&lt;br&gt;&lt;font style='font-size:11px'&gt;Seminar &amp;amp; Conference Registration Management System&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#17365D;fontColor=#FFFFFF;strokeColor=#17365D;fontStyle=1;fontSize=15;align=center;verticalAlign=middle;spacing=8;">
+          <mxGeometry x="520" y="20" width="700" height="55" as="geometry" />
+        </mxCell>
+        <mxCell id="User" vertex="1" parent="1" value="&lt;b&gt;&lt;u&gt;User&lt;/u&gt;&lt;/b&gt;&lt;hr/&gt;- id: int&lt;br/&gt;- name: string&lt;br/&gt;- email: string&lt;br/&gt;- password: string&lt;br/&gt;- role: enum&lt;br/&gt;- isActive: boolean&lt;br/&gt;&lt;hr/&gt;+ register()&lt;br/&gt;+ login()&lt;br/&gt;+ updateProfile()" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#5B7FA3;strokeWidth=1.5;fontColor=#1F2937;fontSize=11;align=left;verticalAlign=top;spacing=7;">
+          <mxGeometry x="1260" y="720" width="220" height="190" as="geometry" />
+        </mxCell>
+        <mxCell id="Event" vertex="1" parent="1" value="&lt;b&gt;&lt;u&gt;Event&lt;/u&gt;&lt;/b&gt;&lt;hr/&gt;- id: int&lt;br/&gt;- title: string&lt;br/&gt;- category: string&lt;br/&gt;- description: text&lt;br/&gt;- venue: string&lt;br/&gt;- startDate: datetime&lt;br/&gt;- endDate: datetime&lt;br/&gt;- capacity: int&lt;br/&gt;- status: enum&lt;br/&gt;&lt;hr/&gt;+ createEvent()&lt;br/&gt;+ publishEvent()&lt;br/&gt;+ cancelEvent()&lt;br/&gt;+ hasAvailableSlots()" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#5B7FA3;strokeWidth=1.5;fontColor=#1F2937;fontSize=11;align=left;verticalAlign=top;spacing=7;">
+          <mxGeometry x="860" y="380" width="260" height="220" as="geometry" />
+        </mxCell>
+        <mxCell id="Speaker" vertex="1" parent="1" value="&lt;b&gt;&lt;u&gt;Speaker&lt;/u&gt;&lt;/b&gt;&lt;hr/&gt;- id: int&lt;br/&gt;- name: string&lt;br/&gt;- biography: text&lt;br/&gt;- specialization: string&lt;br/&gt;&lt;hr/&gt;+ addSpeaker()&lt;br/&gt;+ updateSpeaker()" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#5B7FA3;strokeWidth=1.5;fontColor=#1F2937;fontSize=11;align=left;verticalAlign=top;spacing=7;">
+          <mxGeometry x="880" y="130" width="220" height="170" as="geometry" />
+        </mxCell>
+        <mxCell id="EventSchedule" vertex="1" parent="1" value="&lt;b&gt;&lt;u&gt;EventSchedule&lt;/u&gt;&lt;/b&gt;&lt;hr/&gt;- id: int&lt;br/&gt;- eventId: int&lt;br/&gt;- sessionTitle: string&lt;br/&gt;- startTime: datetime&lt;br/&gt;- endTime: datetime&lt;br/&gt;- room: string&lt;br/&gt;&lt;hr/&gt;+ createSession()&lt;br/&gt;+ updateSession()" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#5B7FA3;strokeWidth=1.5;fontColor=#1F2937;fontSize=11;align=left;verticalAlign=top;spacing=7;">
+          <mxGeometry x="1260" y="395" width="245" height="190" as="geometry" />
+        </mxCell>
+        <mxCell id="TicketType" vertex="1" parent="1" value="&lt;b&gt;&lt;u&gt;TicketType&lt;/u&gt;&lt;/b&gt;&lt;hr/&gt;- id: int&lt;br/&gt;- eventId: int&lt;br/&gt;- name: string&lt;br/&gt;- price: decimal&lt;br/&gt;- quantity: int&lt;br/&gt;&lt;hr/&gt;+ calculatePrice()&lt;br/&gt;+ hasAvailableQuantity()" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#5B7FA3;strokeWidth=1.5;fontColor=#1F2937;fontSize=11;align=left;verticalAlign=top;spacing=7;">
+          <mxGeometry x="380" y="800" width="240" height="190" as="geometry" />
+        </mxCell>
+        <mxCell id="Registration" vertex="1" parent="1" value="&lt;b&gt;&lt;u&gt;Registration&lt;/u&gt;&lt;/b&gt;&lt;hr/&gt;- id: int&lt;br/&gt;- userId: int&lt;br/&gt;- eventId: int&lt;br/&gt;- status: enum&lt;br/&gt;- registeredAt: datetime&lt;br/&gt;&lt;hr/&gt;+ confirm()&lt;br/&gt;+ cancel()&lt;br/&gt;+ isEligible()" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#5B7FA3;strokeWidth=1.5;fontColor=#1F2937;fontSize=11;align=left;verticalAlign=top;spacing=7;">
+          <mxGeometry x="860" y="720" width="260" height="190" as="geometry" />
+        </mxCell>
+        <mxCell id="Ticket" vertex="1" parent="1" value="&lt;b&gt;&lt;u&gt;Ticket&lt;/u&gt;&lt;/b&gt;&lt;hr/&gt;- id: int&lt;br/&gt;- registrationId: int&lt;br/&gt;- ticketTypeId: int&lt;br/&gt;- ticketCode: string&lt;br/&gt;- qrCode: string&lt;br/&gt;- status: enum&lt;br/&gt;&lt;hr/&gt;+ generateTicket()&lt;br/&gt;+ validateTicket()&lt;br/&gt;+ cancelTicket()" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#5B7FA3;strokeWidth=1.5;fontColor=#1F2937;fontSize=11;align=left;verticalAlign=top;spacing=7;">
+          <mxGeometry x="860" y="1050" width="260" height="205" as="geometry" />
+        </mxCell>
+        <mxCell id="Attendance" vertex="1" parent="1" value="&lt;b&gt;&lt;u&gt;Attendance&lt;/u&gt;&lt;/b&gt;&lt;hr/&gt;- id: int&lt;br/&gt;- ticketId: int&lt;br/&gt;- staffId: int&lt;br/&gt;- checkInTime: datetime&lt;br/&gt;- status: enum&lt;br/&gt;&lt;hr/&gt;+ checkIn()&lt;br/&gt;+ verifyAttendance()&lt;br/&gt;+ preventDuplicateCheckIn()" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#5B7FA3;strokeWidth=1.5;fontColor=#1F2937;fontSize=11;align=left;verticalAlign=top;spacing=7;">
+          <mxGeometry x="860" y="1390" width="260" height="210" as="geometry" />
+        </mxCell>
+        <mxCell id="Certificate" vertex="1" parent="1" value="&lt;b&gt;&lt;u&gt;Certificate&lt;/u&gt;&lt;/b&gt;&lt;hr/&gt;- id: int&lt;br/&gt;- attendanceId: int&lt;br/&gt;- certificateCode: string&lt;br/&gt;- filePath: string&lt;br/&gt;&lt;hr/&gt;+ generateCertificate()&lt;br/&gt;+ verifyCertificate()" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#5B7FA3;strokeWidth=1.5;fontColor=#1F2937;fontSize=11;align=left;verticalAlign=top;spacing=7;">
+          <mxGeometry x="860" y="1730" width="260" height="180" as="geometry" />
+        </mxCell>
+        <mxCell id="AuditLog" vertex="1" parent="1" value="&lt;b&gt;&lt;u&gt;AuditLog&lt;/u&gt;&lt;/b&gt;&lt;hr/&gt;- id: int&lt;br/&gt;- userId: int&lt;br/&gt;- action: string&lt;br/&gt;- description: text&lt;br/&gt;- createdAt: datetime&lt;br/&gt;&lt;hr/&gt;+ recordActivity()" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#5B7FA3;strokeWidth=1.5;fontColor=#1F2937;fontSize=11;align=left;verticalAlign=top;spacing=7;">
+          <mxGeometry x="1560" y="730" width="230" height="170" as="geometry" />
+        </mxCell>
+        <mxCell id="RegistrationService" vertex="1" parent="1" value="&lt;b&gt;&lt;u&gt;EventRegistrationService&lt;/u&gt;&lt;/b&gt;&lt;hr/&gt;+ registerParticipant()&lt;br/&gt;+ checkAvailability()&lt;br/&gt;+ validateRegistration()" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFF7ED;strokeColor=#D97706;strokeWidth=1.5;fontColor=#7C2D12;fontSize=11;align=left;verticalAlign=top;spacing=7;">
+          <mxGeometry x="380" y="600" width="260" height="135" as="geometry" />
+        </mxCell>
+        <mxCell id="TicketService" vertex="1" parent="1" value="&lt;b&gt;&lt;u&gt;TicketIssuanceService&lt;/u&gt;&lt;/b&gt;&lt;hr/&gt;+ issueTicket()&lt;br/&gt;+ generateUniqueCode()" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFF7ED;strokeColor=#D97706;strokeWidth=1.5;fontColor=#7C2D12;fontSize=11;align=left;verticalAlign=top;spacing=7;">
+          <mxGeometry x="380" y="1095" width="250" height="115" as="geometry" />
+        </mxCell>
+        <mxCell id="QRInterface" vertex="1" parent="1" value="&lt;b&gt;&lt;i&gt;&amp;lt;&amp;lt;interface&amp;gt;&amp;gt;&lt;/i&gt;&lt;/b&gt;&lt;br/&gt;&lt;b&gt;QRCodeGeneratorInterface&lt;/b&gt;&lt;hr/&gt;+ generate(data)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F3E8FF;strokeColor=#8B5CF6;strokeWidth=1.5;fontColor=#3B0764;fontSize=11;align=left;verticalAlign=top;spacing=7;">
+          <mxGeometry x="40" y="1100" width="240" height="105" as="geometry" />
+        </mxCell>
+        <mxCell id="QRImpl" vertex="1" parent="1" value="&lt;b&gt;&lt;u&gt;TicketMarkGenerator&lt;/u&gt;&lt;/b&gt;&lt;hr/&gt;+ generate(data)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F3E8FF;strokeColor=#8B5CF6;strokeWidth=1.5;fontColor=#3B0764;fontSize=11;align=left;verticalAlign=top;spacing=7;">
+          <mxGeometry x="40" y="1300" width="240" height="95" as="geometry" />
+        </mxCell>
+        <mxCell id="AttendanceService" vertex="1" parent="1" value="&lt;b&gt;&lt;u&gt;AttendanceService&lt;/u&gt;&lt;/b&gt;&lt;hr/&gt;+ scanTicket()&lt;br/&gt;+ validateTicket()&lt;br/&gt;+ recordCheckIn()" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFF7ED;strokeColor=#D97706;strokeWidth=1.5;fontColor=#7C2D12;fontSize=11;align=left;verticalAlign=top;spacing=7;">
+          <mxGeometry x="380" y="1330" width="250" height="130" as="geometry" />
+        </mxCell>
+        <mxCell id="ReportBase" vertex="1" parent="1" value="&lt;b&gt;&lt;i&gt;&amp;lt;&amp;lt;abstract&amp;gt;&amp;gt;&lt;/i&gt;&lt;/b&gt;&lt;br/&gt;&lt;b&gt;ReportGenerator&lt;/b&gt;&lt;hr/&gt;+ generateReport()" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFF7ED;strokeColor=#D97706;strokeWidth=1.5;fontColor=#7C2D12;fontSize=11;align=left;verticalAlign=top;spacing=7;">
+          <mxGeometry x="1560" y="1180" width="240" height="100" as="geometry" />
+        </mxCell>
+        <mxCell id="RegReport" vertex="1" parent="1" value="&lt;b&gt;&lt;u&gt;RegistrationReportGenerator&lt;/u&gt;&lt;/b&gt;&lt;hr/&gt;+ generateReport()" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F3E8FF;strokeColor=#8B5CF6;strokeWidth=1.5;fontColor=#3B0764;fontSize=11;align=left;verticalAlign=top;spacing=7;">
+          <mxGeometry x="1430" y="1400" width="260" height="100" as="geometry" />
+        </mxCell>
+        <mxCell id="AttReport" vertex="1" parent="1" value="&lt;b&gt;&lt;u&gt;AttendanceReportGenerator&lt;/u&gt;&lt;/b&gt;&lt;hr/&gt;+ generateReport()" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F3E8FF;strokeColor=#8B5CF6;strokeWidth=1.5;fontColor=#3B0764;fontSize=11;align=left;verticalAlign=top;spacing=7;">
+          <mxGeometry x="1730" y="1400" width="260" height="100" as="geometry" />
+        </mxCell>
+        <mxCell id="ReportService" vertex="1" parent="1" value="&lt;b&gt;&lt;u&gt;ReportService&lt;/u&gt;&lt;/b&gt;&lt;hr/&gt;+ createReport(generator)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFF7ED;strokeColor=#D97706;strokeWidth=1.5;fontColor=#7C2D12;fontSize=11;align=left;verticalAlign=top;spacing=7;">
+          <mxGeometry x="1555" y="980" width="250" height="100" as="geometry" />
+        </mxCell>
+        <mxCell id="e1" edge="1" parent="1" source="User" target="Registration" value="1        0..*" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#64748B;strokeWidth=1.4;fontSize=10;labelBackgroundColor=#FFFFFF;endArrow=none;startArrow=none;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e2" edge="1" parent="1" source="Event" target="Registration" value="1        0..*" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#64748B;strokeWidth=1.4;fontSize=10;labelBackgroundColor=#FFFFFF;endArrow=none;startArrow=none;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e3" edge="1" parent="1" source="Event" target="Speaker" value="0..*  features  0..*" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#64748B;strokeWidth=1.4;fontSize=10;labelBackgroundColor=#FFFFFF;endArrow=none;startArrow=none;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e4" edge="1" parent="1" source="Event" target="EventSchedule" value="1        0..*" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#64748B;strokeWidth=1.4;fontSize=10;labelBackgroundColor=#FFFFFF;endArrow=none;startArrow=none;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e5" edge="1" parent="1" source="Event" target="TicketType" value="1        0..*" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#64748B;strokeWidth=1.4;fontSize=10;labelBackgroundColor=#FFFFFF;endArrow=none;startArrow=none;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="330" y="490" />
+              <mxPoint x="330" y="895" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e6" edge="1" parent="1" source="Registration" target="Ticket" value="1        0..1" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#64748B;strokeWidth=1.4;fontSize=10;labelBackgroundColor=#FFFFFF;endArrow=none;startArrow=none;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e7" edge="1" parent="1" source="TicketType" target="Ticket" value="1        0..*" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#64748B;strokeWidth=1.4;fontSize=10;labelBackgroundColor=#FFFFFF;endArrow=none;startArrow=none;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.122;entryDx=0;entryDy=0;">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="740" y="895" />
+              <mxPoint x="740" y="1075" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e8" edge="1" parent="1" source="Ticket" target="Attendance" value="1        0..1" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#64748B;strokeWidth=1.4;fontSize=10;labelBackgroundColor=#FFFFFF;endArrow=none;startArrow=none;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e9" edge="1" parent="1" source="Attendance" target="Certificate" value="1        0..1" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#64748B;strokeWidth=1.4;fontSize=10;labelBackgroundColor=#FFFFFF;endArrow=none;startArrow=none;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e10" edge="1" parent="1" source="User" target="Attendance" value="staff" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#64748B;strokeWidth=1.4;fontSize=10;labelBackgroundColor=#FFFFFF;endArrow=none;startArrow=none;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1370" y="1495" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e11" edge="1" parent="1" source="User" target="AuditLog" value="1        0..*" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#64748B;strokeWidth=1.4;fontSize=10;labelBackgroundColor=#FFFFFF;endArrow=none;startArrow=none;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e12" edge="1" parent="1" source="RegistrationService" target="Registration" value="uses" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#64748B;strokeWidth=1.4;fontSize=10;labelBackgroundColor=#FFFFFF;endArrow=none;startArrow=none;exitX=1;exitY=0.7481;exitDx=0;exitDy=0;entryX=0;entryY=0.2;entryDx=0;entryDy=0;">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="760" y="701" />
+              <mxPoint x="760" y="758" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e13" edge="1" parent="1" source="RegistrationService" target="Event" value="checks" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#64748B;strokeWidth=1.4;fontSize=10;labelBackgroundColor=#FFFFFF;endArrow=none;startArrow=none;exitX=1;exitY=0.2519;exitDx=0;exitDy=0;entryX=0;entryY=0.8;entryDx=0;entryDy=0;">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="720" y="634" />
+              <mxPoint x="720" y="556" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e14" edge="1" parent="1" source="TicketService" target="Ticket" value="creates" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#64748B;strokeWidth=1.4;fontSize=10;labelBackgroundColor=#FFFFFF;endArrow=none;startArrow=none;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e15" edge="1" parent="1" source="TicketService" target="QRInterface" value="uses" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#64748B;strokeWidth=1.4;fontSize=10;labelBackgroundColor=#FFFFFF;endArrow=none;startArrow=none;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e16" edge="1" parent="1" source="QRImpl" target="QRInterface" value="implements" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#8B5CF6;strokeWidth=1.6;endArrow=block;endFill=0;startArrow=none;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e17" edge="1" parent="1" source="AttendanceService" target="Ticket" value="validates" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#64748B;strokeWidth=1.4;fontSize=10;labelBackgroundColor=#FFFFFF;endArrow=none;startArrow=none;exitX=1;exitY=0.2462;exitDx=0;exitDy=0;entryX=0;entryY=0.878;entryDx=0;entryDy=0;">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="780" y="1362" />
+              <mxPoint x="780" y="1230" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e18" edge="1" parent="1" source="AttendanceService" target="Attendance" value="records" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#64748B;strokeWidth=1.4;fontSize=10;labelBackgroundColor=#FFFFFF;endArrow=none;startArrow=none;exitX=1;exitY=0.7462;exitDx=0;exitDy=0;entryX=0;entryY=0.4286;entryDx=0;entryDy=0;">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="800" y="1427" />
+              <mxPoint x="800" y="1480" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e19" edge="1" parent="1" source="RegReport" target="ReportBase" value="extends" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#8B5CF6;strokeWidth=1.6;endArrow=block;endFill=0;startArrow=none;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.25;entryY=1;entryDx=0;entryDy=0;">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1560" y="1340" />
+              <mxPoint x="1620" y="1340" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e20" edge="1" parent="1" source="AttReport" target="ReportBase" value="extends" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#8B5CF6;strokeWidth=1.6;endArrow=block;endFill=0;startArrow=none;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.75;entryY=1;entryDx=0;entryDy=0;">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1860" y="1340" />
+              <mxPoint x="1740" y="1340" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e21" edge="1" parent="1" source="ReportService" target="ReportBase" value="uses" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#64748B;strokeWidth=1.4;fontSize=10;labelBackgroundColor=#FFFFFF;endArrow=none;startArrow=none;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  </mxfile>
