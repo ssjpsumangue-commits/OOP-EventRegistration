@@ -35,13 +35,6 @@ POS | Create User
                                             @enderror
                                         </div>
                                         <div class="xl:col-span-4 lf:col-span-6 md:col-span-6 sm:col-span-12 col-span-12">
-                                            <label for="input-label" class="form-label !font-normal">Student ID Number:</label>
-                                            <input type="text" class="form-control " name="student_id_no">
-                                            @error('student_id_no')
-                                                <span class="text-sm text-red-500">{{ $message }}</span>
-                                            @enderror
-                                        </div>
-                                        <div class="xl:col-span-4 lf:col-span-6 md:col-span-6 sm:col-span-12 col-span-12">
                                             <label for="input-label" class="form-label !font-normal">Password:</label>
                                             <input type="password" class="form control" name="password">
                                         </div>

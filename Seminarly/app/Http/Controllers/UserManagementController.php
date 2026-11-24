@@ -39,14 +39,12 @@ class UserManagementController extends Controller
             'fullname' => 'required|string|max:50',
             'email' => 'required|string|email|max:50|unique:users',
             'password' => 'required|string',
-            'student_id_no'=> 'nullable|string|max:50',
         ]);
 
         //save
         User::create([
             'name' => $request->fullname,
             'email' => $request->email,
-            'student_no' => $request->student_id_no,
             'password'=> bcrypt($request->password),
         ]);
 
