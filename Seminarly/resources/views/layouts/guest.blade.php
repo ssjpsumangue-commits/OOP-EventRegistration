@@ -7,24 +7,24 @@
 
         <title>{{ config('app.name', 'Laravel') }}</title>
 
-        <!-- Fonts -->
-        <link rel="preconnect" href="https://fonts.bunny.net">
-        <link href="https://fonts.bunny.net/css?family=figtree:400,500,600&display=swap" rel="stylesheet" />
+        <meta name="theme-color" content="#101827">
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sora:wght@400;500;600;700&display=swap" rel="stylesheet">
 
         <!-- Scripts -->
         @vite(['resources/css/app.css', 'resources/js/app.js'])
     </head>
-    <body class="font-sans text-gray-900 antialiased">
-        <div class="min-h-screen flex flex-col sm:justify-center items-center pt-6 sm:pt-0 bg-gray-100">
-            <div>
-                <a href="/">
-                    <x-application-logo class="w-20 h-20 fill-current text-gray-500" />
-                </a>
-            </div>
-
-            <div class="w-full sm:max-w-md mt-6 px-6 py-4 bg-white shadow-md overflow-hidden sm:rounded-lg">
-                {{ $slot }}
-            </div>
-        </div>
+    <body class="font-sans text-gray-100 antialiased">
+        <main class="auth-shell">
+            <a class="auth-brand" href="{{ Route::has('events.index') ? route('events.index') : '/' }}">
+                <span class="brand-mark">s.</span><span>seminarly</span>
+            </a>
+            <section class="auth-panel">
+                <div class="auth-intro"><span class="eyebrow">A space for curious minds</span><h1>Good ideas start with a gathering.</h1><p>Sign in to save your place, discover new conversations, and keep your events close.</p></div>
+                <div class="auth-form">{{ $slot }}</div>
+            </section>
+            <a class="auth-back" href="{{ Route::has('events.index') ? route('events.index') : '/' }}">&larr; Back to exploring events</a>
+        </main>
     </body>
 </html>
