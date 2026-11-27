@@ -12,6 +12,7 @@ Route::middleware('auth')->group(function () {
     Route::post('/events/{event}/register', [RegistrationController::class, 'store'])->name('events.register');
     Route::post('/registrations/{registration}/cancel', [RegistrationController::class, 'cancel'])->name('registrations.cancel');
     Route::get('/tickets/{ticket}', [RegistrationController::class, 'ticket'])->name('tickets.show');
+    Route::get('/tickets/{ticket}/certificate', [RegistrationController::class, 'certificate'])->name('tickets.certificate');
     Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
     Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');
     Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');

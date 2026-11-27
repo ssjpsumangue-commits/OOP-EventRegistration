@@ -46,5 +46,7 @@ class DatabaseSeeder extends Seeder
                 if ($type) $service->registerParticipant($attendee,$event->id,$type->id);
             }
         }
+
+        $this->call(AdditionalEventsSeeder::class);
     }
 }

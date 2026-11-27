@@ -28,4 +28,11 @@ class RegistrationController extends Controller
         abort_unless($ticket->registration->user_id===auth()->id() || auth()->user()->isStaff(),403);
         $ticket->load('registration.user','registration.event','ticketType','attendance.certificate'); return view('tickets.show',compact('ticket'));
     }
+    public function certificate(Ticket $ticket)
+    {
+        abort_unless($ticket->registration->user_id===auth()->id() || auth()->user()->isStaff(),403);
+        $ticket->load('registration.user','registration.event','attendance.staff','attendance.certificate');
+        abort_unless($ticket->attendance?->certificate,404);
+        return view('tickets.certificate',compact('ticket'));
+    }
 }
