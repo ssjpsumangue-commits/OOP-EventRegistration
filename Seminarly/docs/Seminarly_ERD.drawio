@@ -6,7 +6,7 @@
         <mxCell id="0" />
         <mxCell id="1" parent="0" />
         <mxCell id="users" parent="1" style="swimlane;fontStyle=1;childLayout=stackLayout;horizontal=1;startSize=30;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;swimlaneFillColor=#ffffff;" value="users" vertex="1">
-          <mxGeometry height="290" width="270" x="430" y="737" as="geometry" />
+          <mxGeometry height="264" width="270" x="430" y="737" as="geometry" />
         </mxCell>
         <mxCell id="audit_logs" parent="1" style="swimlane;fontStyle=1;childLayout=stackLayout;horizontal=1;startSize=30;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;swimlaneFillColor=#ffffff;" value="audit_logs" vertex="1">
           <mxGeometry height="160" width="270" x="40" y="750" as="geometry" />
@@ -96,36 +96,6 @@
         </mxCell>
         <mxCell id="note" parent="1" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=top;strokeColor=#999999;fillColor=#fffbe6;spacing=8;rounded=0;fontSize=12;" value="&lt;b&gt;Notes&lt;/b&gt;&lt;br/&gt;- Colors group tables: blue = users, purple = event setup, green = registration flow, gray = logs.&lt;br/&gt;- Role and status fields are VARCHAR values, not database ENUM columns.&lt;br/&gt;- NULL marks nullable fields; UK marks unique constraints. Timestamps are shown where migrated; event_speaker is a pivot with a composite primary key.&lt;br/&gt;- Laravel framework tables for password resets and sessions are outside this application ERD." vertex="1">
           <mxGeometry height="300" width="340" x="1260" y="900" as="geometry" />
-        </mxCell>
-        <mxCell id="users_r0" value="&lt;b&gt;PK&lt;/b&gt;  id &lt;font color=&quot;#888888&quot;&gt;: bigint&lt;/font&gt;" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=6;spacingRight=4;overflow=hidden;rotatable=0;whiteSpace=nowrap;html=1;" vertex="1" parent="users">
-          <mxGeometry y="30" width="270" height="26" as="geometry" />
-        </mxCell>
-        <mxCell id="users_r1" value="        name &lt;font color=&quot;#888888&quot;&gt;: varchar&lt;/font&gt;" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=6;spacingRight=4;overflow=hidden;rotatable=0;whiteSpace=nowrap;html=1;" vertex="1" parent="users">
-          <mxGeometry y="56" width="270" height="26" as="geometry" />
-        </mxCell>
-        <mxCell id="users_r2" value="&lt;b&gt;UK&lt;/b&gt;  email &lt;font color=&quot;#888888&quot;&gt;: varchar&lt;/font&gt;" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=6;spacingRight=4;overflow=hidden;rotatable=0;whiteSpace=nowrap;html=1;" vertex="1" parent="users">
-          <mxGeometry y="82" width="270" height="26" as="geometry" />
-        </mxCell>
-        <mxCell id="users_r3" value="        email_verified_at &lt;font color=&quot;#888888&quot;&gt;: timestamp NULL&lt;/font&gt;" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=6;spacingRight=4;overflow=hidden;rotatable=0;whiteSpace=nowrap;html=1;" vertex="1" parent="users">
-          <mxGeometry y="108" width="270" height="26" as="geometry" />
-        </mxCell>
-        <mxCell id="users_r4" value="&lt;b&gt;UK&lt;/b&gt;  student_id &lt;font color=&quot;#888888&quot;&gt;: varchar NULL&lt;/font&gt;" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=6;spacingRight=4;overflow=hidden;rotatable=0;whiteSpace=nowrap;html=1;" vertex="1" parent="users">
-          <mxGeometry y="134" width="270" height="26" as="geometry" />
-        </mxCell>
-        <mxCell id="users_r5" value="        password &lt;font color=&quot;#888888&quot;&gt;: varchar&lt;/font&gt;" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=6;spacingRight=4;overflow=hidden;rotatable=0;whiteSpace=nowrap;html=1;" vertex="1" parent="users">
-          <mxGeometry y="160" width="270" height="26" as="geometry" />
-        </mxCell>
-        <mxCell id="users_r6" value="        role &lt;font color=&quot;#888888&quot;&gt;: varchar (default attendee)&lt;/font&gt;" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=6;spacingRight=4;overflow=hidden;rotatable=0;whiteSpace=nowrap;html=1;" vertex="1" parent="users">
-          <mxGeometry y="186" width="270" height="26" as="geometry" />
-        </mxCell>
-        <mxCell id="users_r7" value="        is_active &lt;font color=&quot;#888888&quot;&gt;: boolean (default true)&lt;/font&gt;" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=6;spacingRight=4;overflow=hidden;rotatable=0;whiteSpace=nowrap;html=1;" vertex="1" parent="users">
-          <mxGeometry y="212" width="270" height="26" as="geometry" />
-        </mxCell>
-        <mxCell id="users_r8" value="        remember_token &lt;font color=&quot;#888888&quot;&gt;: varchar NULL&lt;/font&gt;" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=6;spacingRight=4;overflow=hidden;rotatable=0;whiteSpace=nowrap;html=1;" vertex="1" parent="users">
-          <mxGeometry y="238" width="270" height="26" as="geometry" />
-        </mxCell>
-        <mxCell id="users_r9" value="        created_at / updated_at &lt;font color=&quot;#888888&quot;&gt;: timestamp&lt;/font&gt;" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=6;spacingRight=4;overflow=hidden;rotatable=0;whiteSpace=nowrap;html=1;" vertex="1" parent="users">
-          <mxGeometry y="264" width="270" height="26" as="geometry" />
         </mxCell>
         <mxCell id="audit_logs_r0" value="&lt;b&gt;PK&lt;/b&gt;  id &lt;font color=&quot;#888888&quot;&gt;: bigint&lt;/font&gt;" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=6;spacingRight=4;overflow=hidden;rotatable=0;whiteSpace=nowrap;html=1;" vertex="1" parent="audit_logs">
           <mxGeometry y="30" width="270" height="26" as="geometry" />
@@ -318,6 +288,33 @@
         </mxCell>
         <mxCell id="certificates_r5" value="        created_at / updated_at &lt;font color=&quot;#888888&quot;&gt;: timestamp&lt;/font&gt;" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=6;spacingRight=4;overflow=hidden;rotatable=0;whiteSpace=nowrap;html=1;" vertex="1" parent="certificates">
           <mxGeometry y="160" width="270" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="users_r0" value="&lt;b&gt;PK&lt;/b&gt;  id &lt;font color=&quot;#888888&quot;&gt;: bigint&lt;/font&gt;" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=6;spacingRight=4;overflow=hidden;rotatable=0;whiteSpace=nowrap;html=1;" vertex="1" parent="users">
+          <mxGeometry y="30" width="270" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="users_r1" value="        name &lt;font color=&quot;#888888&quot;&gt;: varchar&lt;/font&gt;" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=6;spacingRight=4;overflow=hidden;rotatable=0;whiteSpace=nowrap;html=1;" vertex="1" parent="users">
+          <mxGeometry y="56" width="270" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="users_r2" value="&lt;b&gt;UK&lt;/b&gt;  email &lt;font color=&quot;#888888&quot;&gt;: varchar&lt;/font&gt;" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=6;spacingRight=4;overflow=hidden;rotatable=0;whiteSpace=nowrap;html=1;" vertex="1" parent="users">
+          <mxGeometry y="82" width="270" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="users_r3" value="        email_verified_at &lt;font color=&quot;#888888&quot;&gt;: timestamp NULL&lt;/font&gt;" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=6;spacingRight=4;overflow=hidden;rotatable=0;whiteSpace=nowrap;html=1;" vertex="1" parent="users">
+          <mxGeometry y="108" width="270" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="users_r4" value="        password &lt;font color=&quot;#888888&quot;&gt;: varchar&lt;/font&gt;" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=6;spacingRight=4;overflow=hidden;rotatable=0;whiteSpace=nowrap;html=1;" vertex="1" parent="users">
+          <mxGeometry y="134" width="270" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="users_r5" value="        role &lt;font color=&quot;#888888&quot;&gt;: varchar (default attendee)&lt;/font&gt;" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=6;spacingRight=4;overflow=hidden;rotatable=0;whiteSpace=nowrap;html=1;" vertex="1" parent="users">
+          <mxGeometry y="160" width="270" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="users_r6" value="        is_active &lt;font color=&quot;#888888&quot;&gt;: boolean (default true)&lt;/font&gt;" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=6;spacingRight=4;overflow=hidden;rotatable=0;whiteSpace=nowrap;html=1;" vertex="1" parent="users">
+          <mxGeometry y="186" width="270" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="users_r7" value="        remember_token &lt;font color=&quot;#888888&quot;&gt;: varchar NULL&lt;/font&gt;" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=6;spacingRight=4;overflow=hidden;rotatable=0;whiteSpace=nowrap;html=1;" vertex="1" parent="users">
+          <mxGeometry y="212" width="270" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="users_r8" value="        created_at / updated_at &lt;font color=&quot;#888888&quot;&gt;: timestamp&lt;/font&gt;" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=6;spacingRight=4;overflow=hidden;rotatable=0;whiteSpace=nowrap;html=1;" vertex="1" parent="users">
+          <mxGeometry y="238" width="270" height="26" as="geometry" />
         </mxCell>
       </root>
     </mxGraphModel>
