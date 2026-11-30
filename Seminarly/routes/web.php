@@ -41,6 +41,7 @@ Route::prefix('admin')->name('admin.')->middleware('auth')->group(function () {
     Route::delete('/speakers/{speaker}', [AdminController::class,'deleteSpeaker'])->name('speakers.destroy');
     Route::get('/check-in', [AdminController::class,'checkin'])->name('checkin');
     Route::post('/check-in', [AdminController::class,'checkinStore'])->name('checkin.store');
+    Route::get('/cashflow', [AdminController::class,'cashflow'])->name('cashflow');
     Route::get('/reports', [AdminController::class,'reports'])->name('reports');
 });
 
