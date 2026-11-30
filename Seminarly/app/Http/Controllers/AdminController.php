@@ -1,6 +1,6 @@
 <?php
 namespace App\Http\Controllers;
-use App\Models\{AuditLog,Attendance,Event,Registration,Speaker,Ticket,User};
+use App\Models\{AuditLog,Attendance,Event,Registration,Speaker,User};
 use App\Models\TicketType;
 use App\Reports\{AttendanceReportGenerator,RegistrationReportGenerator};
 use App\Services\{AttendanceService,ReportService};
@@ -66,57 +66,11 @@ class AdminController extends Controller
         abort_if($ticketType->tickets()->exists(),422,'This ticket option has already been used.'); $ticketType->delete();
         return back()->with('success','Ticket option removed.');
     }
-    public function checkin(Request $request)
-    {
-        $this->staff();
-        $ticket = null;
-        if ($request->filled('ticket_code')) {
-            $request->validate(['ticket_code'=>'required|string|max:50']);
-            $ticket = Ticket::with(['registration.user','registration.event','ticketType','attendance'])
-                ->where('ticket_code', strtoupper(trim($request->ticket_code)))->first();
-        }
-        return view('admin.checkin',[
-            'ticket'=>$ticket,
-            'lookupAttempted'=>$request->filled('ticket_code'),
-            'recent'=>Attendance::with(['ticket.registration.user','ticket.registration.event'])->latest('check_in_time')->limit(8)->get(),
-        ]);
-    }
+    public function checkin() { $this->staff(); return view('admin.checkin',['recent'=>Attendance::with(['ticket.registration.user','ticket.registration.event'])->latest('check_in_time')->limit(8)->get()]); }
     public function checkinStore(Request $request, AttendanceService $service)
     {
-        $this->staff(); $data=$request->validate(['ticket_code'=>'required|string|max:50','payment_method'=>'nullable|in:cash,gcash']);
-        $attendance=$service->checkIn($data['ticket_code'],auth()->user(),$data['payment_method'] ?? null);
-        return redirect()->route('admin.checkin')->with('success','Payment recorded and '.$attendance->ticket->registration->user->name.' checked in. Attendance certificate issued.');
-    }
-    public function cashflow(Request $request)
-    {
-        $this->staff();
-        $filters = $request->validate([
-            'event_id'=>'nullable|exists:events,id',
-            'payment_method'=>'nullable|in:cash,gcash',
-            'from'=>'nullable|date',
-            'to'=>'nullable|date|after_or_equal:from',
-        ]);
-        $query = Registration::query()
-            ->whereNotNull('registrations.paid_at')
-            ->whereNotNull('registrations.payment_amount')
-            ->with(['user','event','ticket.ticketType','paidBy']);
-        if (! empty($filters['event_id'])) $query->where('event_id',$filters['event_id']);
-        if (! empty($filters['payment_method'])) $query->where('payment_method',$filters['payment_method']);
-        if (! empty($filters['from'])) $query->whereDate('paid_at','>=',$filters['from']);
-        if (! empty($filters['to'])) $query->whereDate('paid_at','<=',$filters['to']);
-
-        $totals = [
-            'cash'=>(float)(clone $query)->where('payment_method','cash')->sum('payment_amount'),
-            'gcash'=>(float)(clone $query)->where('payment_method','gcash')->sum('payment_amount'),
-            'all'=>(float)(clone $query)->sum('payment_amount'),
-            'count'=>(clone $query)->count(),
-        ];
-        return view('admin.cashflow',[
-            'payments'=>$query->latest('paid_at')->paginate(20)->withQueryString(),
-            'totals'=>$totals,
-            'events'=>Event::orderByDesc('start_date')->get(),
-            'filters'=>$filters,
-        ]);
+        $this->staff(); $data=$request->validate(['ticket_code'=>'required|string|max:50']);
+        $attendance=$service->checkIn($data['ticket_code'],auth()->user()); return back()->with('success','Checked in '.$attendance->ticket->registration->user->name.'. Attendance certificate issued.');
     }
     public function reports(Request $request, ReportService $reports)
     {

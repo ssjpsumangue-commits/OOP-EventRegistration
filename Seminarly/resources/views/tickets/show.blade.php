@@ -42,7 +42,7 @@
                     <h2 id="pass-fee-title">Payment required to attend</h2>
                 </div>
                 <p class="pass-fee-amount">Amount to pay: ₱{{ number_format($ticket->ticketType->calculatePrice(), 2) }}</p>
-                <p>Bring this pass to the venue. Seminarly staff will receive your payment by Cash or GCash and record your attendance at check-in.</p>
+                <p>Pay this fee to the event organizer before attending, then present this pass at check-in. Seminarly does not process or confirm payment.</p>
             </section>
         @endif
 
@@ -58,8 +58,8 @@
         @endif
 
         <div class="pass-actions">
-            <span class="eyebrow">Seminarly staff will process payment, then record your attendance at check-in.</span>
-            <button class="button button-small button-light" type="button" onclick="window.print()">Print this pass ↗</button>
+            <span class="eyebrow">Present this pass at the entrance.</span>
+            <button class="button button-small button-light" type="button" onclick="window.print()">Print pass ↗</button>
         </div>
     </article>
 </main>
