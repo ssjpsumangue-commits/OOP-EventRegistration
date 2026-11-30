@@ -1,5 +1,6 @@
 <?php
 namespace App\Http\Controllers;
+use App\Contracts\QRCodeGeneratorInterface;
 use App\Models\{Event,Registration,Ticket};
 use App\Services\EventRegistrationService;
 use Illuminate\Http\Request;
@@ -23,10 +24,12 @@ class RegistrationController extends Controller
         abort_unless($registration->user_id===auth()->id() || auth()->user()->isStaff(),403);
         $service->cancel($registration,auth()->user()); return back()->with('success','Registration cancelled.');
     }
-    public function ticket(Ticket $ticket)
+    public function ticket(Ticket $ticket, QRCodeGeneratorInterface $markGenerator)
     {
         abort_unless($ticket->registration->user_id===auth()->id() || auth()->user()->isStaff(),403);
-        $ticket->load('registration.user','registration.event','ticketType','attendance.certificate'); return view('tickets.show',compact('ticket'));
+        $ticket->load('registration.user','registration.event','ticketType','attendance.certificate');
+        $ticketMark = 'data:image/svg+xml;base64,'.base64_encode($markGenerator->generate($ticket->ticket_code));
+        return view('tickets.show',compact('ticket','ticketMark'));
     }
     public function certificate(Ticket $ticket)
     {

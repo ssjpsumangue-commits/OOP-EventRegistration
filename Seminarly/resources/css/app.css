@@ -92,3 +92,31 @@ body{background-color:#070d19;background-image:radial-gradient(ellipse at 7% 8%,
 @media(max-width:850px){.hero{gap:32px;margin-bottom:65px}.hero-art{height:340px}.filters{flex-wrap:wrap}.search-box{flex-basis:100%;max-width:none}.event-art{height:165px}}
 @media(max-width:560px){.site-header{top:8px;width:calc(100% - 20px);height:62px;margin-top:8px;padding:0 12px;border-radius:15px}.hero{gap:27px;margin-top:42px}.hero h1{font-size:clamp(43px,12vw,58px);letter-spacing:-.06em}.hero-copy>p{font-size:15px}.hero-art{height:286px;border-radius:20px}.art-panel{inset:30px 23px 30px 24px;padding:18px}.art-title{font-size:27px}.art-meta{gap:14px}.art-pill{right:9px;bottom:12px;padding:8px 10px}.filters{padding:8px}.filters>.button{flex:1}.event-grid{gap:15px}.event-art{height:170px}.event-art .mini-poster{width:76%;height:120px}.section-head{align-items:start}.section-head>.badge{font-size:9px;white-space:nowrap}}
 .ui-icon{width:16px;height:16px;flex:0 0 16px;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;fill:none;vertical-align:middle}.event-card .location{display:flex;align-items:center;gap:8px}.hero-note-mark{width:8px;height:8px;flex:0 0 8px;border-radius:50%;background:#8dbaff;box-shadow:0 0 13px rgba(141,186,255,.8)}.detail-meta{gap:12px 22px}.detail-meta span{gap:8px}
+
+
+/* Ticket pass: readable payment instructions and reliable print layout. */
+.pass-back{max-width:680px;margin:0 auto 16px}
+.mark-placeholder{height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;text-align:center;color:#36453d;font-size:10px;line-height:1.35}
+.mark-placeholder code{font:10px 'DM Mono',monospace;overflow-wrap:anywhere}
+.pass-fee{margin:0 29px 20px;padding:15px 17px;border:1px solid #a85b28;border-left:5px solid #a85b28;border-radius:8px;background:#fff7ed;color:#38271b}
+.pass-fee-heading{display:flex;align-items:center;gap:9px}
+.pass-fee-heading h2{margin:0;color:#713b1c;font-size:14px;line-height:1.4}
+.pass-fee-symbol{display:grid;place-items:center;flex:0 0 22px;height:22px;border-radius:50%;background:#713b1c;color:#fff;font-weight:800}
+.pass-fee p{margin:7px 0 0;font-size:12px;line-height:1.55}
+.pass-fee .pass-fee-amount{font-size:16px;font-weight:800;color:#38271b}
+.pass-certificate{padding:0 29px 22px}
+.pass-certificate .panel{margin:0;background:#f8faf5}
+.pass-certificate strong,.pass-certificate .pass-code{display:block;margin-top:7px}
+.pass-certificate .button{display:inline-flex;margin-top:12px}
+.pass-actions{display:flex;align-items:center;justify-content:space-between;gap:16px;border-top:1px solid var(--line);padding:16px 29px}
+@media print{
+    @page{size:A5 landscape;margin:8mm}
+    body{background:#fff!important}
+    .site-header,.site-footer,.pass-back,.pass-actions .button{display:none!important}
+    .ticket-show{max-width:none;margin:0;padding:0!important}
+    .pass{width:100%;max-width:none;margin:0;border:1px solid #59665d;border-radius:0;box-shadow:none;overflow:visible}
+    .pass-head,.pass-content,.pass-fee,.pass-certificate{break-inside:avoid}
+    .pass-fee{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+
+.mark-box{background:#fff}
