@@ -16,7 +16,7 @@ class RegistrationController extends Controller
     }
     public function index()
     {
-        $registrations=auth()->user()->registrations()->with(['event','ticket.ticketType','ticket.attendance.certificate'])->latest('registered_at')->paginate(10);
+        $registrations=auth()->user()->registrations()->where('status','confirmed')->whereHas('ticket', fn($query) => $query->where('status','valid'))->with(['event','ticket.ticketType','ticket.attendance.certificate'])->latest('registered_at')->paginate(10);
         return view('tickets.index',compact('registrations'));
     }
     public function cancel(Registration $registration, EventRegistrationService $service)
@@ -26,6 +26,8 @@ class RegistrationController extends Controller
     }
     public function ticket(Ticket $ticket, QRCodeGeneratorInterface $markGenerator)
     {
+        $ticket->loadMissing('registration');
+        abort_unless($ticket->status === 'valid' && $ticket->registration->status === 'confirmed',404);
         abort_unless($ticket->registration->user_id===auth()->id() || auth()->user()->isStaff(),403);
         $ticket->load('registration.user','registration.event','ticketType','attendance.certificate');
         $ticketMark = 'data:image/svg+xml;base64,'.base64_encode($markGenerator->generate($ticket->ticket_code));
