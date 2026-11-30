@@ -1,178 +1,151 @@
-# Seminarly — Event Registration
+# Seminarly
 
-Seminarly is a Laravel web application for discovering and registering for seminars, workshops, and conferences. It demonstrates an event-registration business workflow with role-based access, relational data, ticket inventory, attendance, reports, and application-specific object-oriented code.
+Seminarly is a Laravel web application for discovering seminars, workshops, and conferences, registering attendees, issuing ticket passes, recording attendance, and viewing operational reports.
 
-### Problem statement
-
-Event organizers need a consistent way to publish event details, monitor seat availability, manage registrations, and verify attendance. Seminarly brings those tasks into one application so attendees and organizers can work from the same event and registration records.
-
-### Objective and scope
-
-The objective is to build a database-driven event-registration system that supports event discovery, attendee registration, ticket/pass issuance, check-in, attendance certificates, and operational reports, with role-based access and enforced seat rules.
-
-The project covers event, speaker, ticket-option, session, registration, and attendance management. Payment collection and camera-based QR scanning are outside the current scope.
+*Department of Computing and Information Science*
 
 ## Project team
 
-These are the team's development responsibilities, not user roles in the website.
-
 | Team member | Project role | Main responsibilities |
 | --- | --- | --- |
-| Shera Jane P. Sumangue | Project Lead and UI/UX Developer | Coordinate the project, track requirements, shape the user experience, and build the Blade interface and styles. |
-| Ram Nixon Alferez | Backend Developer | Implement Laravel routes, controllers, services, validation, authorization, and registration/check-in workflows. |
+| Ram Nixon Alferez | Project Lead and Backend Developer | Coordinate the project, Implement Laravel routes, controllers, services, validation, authorization, and registration/check-in workflows. |
+| Shera Jane P. Sumangue | UI/UX Developer | Track requirements, shape the user experience, and build the Blade interface and styles. |
 | Renz Angelo T. Lara | Database and QA Developer | Maintain Eloquent models, relationships, migrations, and seeders; verify business rules and help prepare project documentation. |
 
-All members should contribute through Git, review integrated features, and be able to explain and defend their own work.
+## Problem statement
 
-## Assignment requirements and project scope
+Event organizers need a reliable way to publish event details, track seat availability, manage registrations, and verify attendance. Seminarly brings those workflows together using shared event, registration, ticket, and attendance records.
 
-The OOP Final Project Assignment requires a working, database-driven Laravel application for an approved topic. For Event Registration, the focus is ticketing and attendance. The project must demonstrate application-specific OOP code as well as framework features.
+## Objectives
 
-### Required system capabilities
+- Let visitors browse, search, and filter published events.
+- Let attendees register for events, manage eligible reservations, and view ticket passes.
+- Let staff manage events and related information, check in attendees, and view reports.
+- Apply role access, validation, capacity rules, and ticket inventory checks.
+- Keep the application and database setup reproducible for local development.
 
-- At least **five functional modules**, not counting authentication. The assignment suggests user management, master data, transactions, business rules, reports, and audit trail.
-- At least **five meaningful application-specific classes** and **five related database tables**.
-- At least **two user roles with different permissions**.
-- CRUD operations for at least **three major entities**.
-- At least one end-to-end business transaction that validates rules, changes state, and writes related records atomically.
-- Search, filtering, pagination, validation, and clear error handling.
-- At least **two operational reports** with date filters and printable views.
-- A responsive user interface and automated tests for core business rules.
-- A class diagram and ERD that match the implemented source code and database.
+## Scope
 
-### Functional requirements
+Seminarly includes event discovery, event and session management, speaker and ticket management, attendee registration, ticket issuance, check-in, attendance certificates, reports, and audit logging.
 
-- Users can register and sign in; organizer actions require the appropriate staff or admin role.
-- Visitors can browse, search, and filter published events and view their details.
-- Staff can create and maintain events, speakers, ticket options, and schedules.
-- Attendees can register, cancel an upcoming reservation, and register again when seats remain.
-- The system issues a ticket pass, supports staff check-in, and issues an attendance certificate after check-in.
-- Staff can view attendee information and run printable registration and attendance reports.
+Online payment processing is not implemented. The database has optional staff payment-tracking fields on registrations, but the application does not connect to a payment gateway. Ticket marks are decorative images; check-in uses a manually entered pass code.
 
-### Non-functional requirements
+## Main modules
 
-- Use Laravel MVC, relational MySQL/MariaDB data, migrations, and seeders.
-- Enforce role access, form validation, and seat/ticket constraints; keep registration changes transactional.
-- Provide a responsive interface, useful error feedback, and maintainable application-specific OOP code.
-- Keep setup reproducible on a supported local PHP environment and keep secrets out of Git.
+Authentication is separate from the modules below.
 
-### How Seminarly maps to the requirements
+1. *Event discovery* — browse, search, filter, and view published events.
+2. *Event and session management* — create, update, and remove events and sessions.
+3. *Speaker and ticket management* — manage speakers and event ticket options.
+4. *Registration and ticketing* — register or cancel eligible reservations and issue or reissue passes.
+5. *Attendance and certificates* — check in attendees and issue certificates.
+6. *Reports* — view and print registration and attendance reports with event and date filters.
+7. *User access and audit* — manage account access and record important actions.
 
-| Requirement area | Seminarly implementation |
-| --- | --- |
-| User management and permissions | Attendee, staff, and admin accounts; admin-only user access management. |
-| Master data | CRUD for events, speakers, ticket options, and event sessions. |
-| Transactions | Registration creates a registration and ticket; cancellation invalidates the ticket and releases its seat. |
-| Business rules | Registration deadlines, event capacity, ticket quantities, duplicate registration prevention, and ticket eligibility are checked in application services and database transactions. |
-| Reports | Registration and attendance reports can be filtered by event and date and printed. |
-| Audit trail | Important registration, check-in, speaker, event, and access changes are logged. |
-| Search and interface | Public events can be searched and filtered by type and month; lists are paginated and the interface adapts to smaller screens. |
-| Testing | Pest feature coverage is in `tests/Feature/SeminarlyBusinessRulesTest.php`. |
+## User roles
 
-Authentication is part of the application, but it does not count toward the assignment's five-module minimum.
+- *Attendee:* browses events, registers, manages eligible reservations, and views tickets and certificates.
+- *Staff:* manages events and related information, checks in attendees, and views reports.
+- *Admin:* performs staff tasks and manages account roles and active status.
 
-## Mandatory OOP evidence
+## Requirements and business rules
 
-The assignment requires meaningful, student-authored examples of all four principles. Laravel's built-in inheritance by itself does not satisfy the requirement.
+- Only active attendee accounts can register.
+- Registration requires an open event and available ticket quantity.
+- Duplicate active registrations are rejected.
+- Registration and ticket changes are handled within a database transaction.
+- A checked-in ticket cannot be checked in again.
+- A certificate is issued after a successful check-in.
+- Events, ticket quantities, dates, and related input are validated.
 
-| Principle | Seminarly code | Defense demonstration |
-| --- | --- | --- |
-| Encapsulation | `app/Domain/TicketInventory.php`; used through `App\Models\TicketType::reserveTicket()` | Show private inventory state and how the controlled reserve operation prevents issuing beyond available quantity. |
-| Inheritance | `app/Reports/ReportGenerator.php`, `RegistrationReportGenerator.php`, and `AttendanceReportGenerator.php` | Explain the abstract parent and how each child implements `generateReport()`. |
-| Polymorphism | `app/Services/ReportService.php`, `ReportService::createReport()` | Run both report subclasses through the same service contract. |
-| Abstraction | `app/Contracts/QRCodeGeneratorInterface.php`, `app/Services/TicketMarkGenerator.php`, and `app/Services/TicketIssuanceService.php` | Trace ticket issuance through the interface to its bound implementation. |
+## OOP examples
 
-For the defense, trace a real request through the route, controller, service, model, and database. Each team member should be able to explain the code they contributed.
+- *Encapsulation:* app/Domain/TicketInventory.php keeps ticket inventory state private and controls availability through available() and reserve(). app/Models/TicketType.php exposes methods to check and reserve ticket quantity.
+- *Abstraction:* app/Contracts/QRCodeGeneratorInterface.php defines the ticket-mark generation contract. app/Services/TicketIssuanceService.php uses that interface; app/Providers/AppServiceProvider.php binds it to TicketMarkGenerator.
+- *Inheritance:* RegistrationReportGenerator and AttendanceReportGenerator extend app/Reports/ReportGenerator.php.
+- *Polymorphism:* app/Services/ReportService.php, through createReport(), accepts a ReportGenerator and calls generateReport(). AdminController::reports() supplies the appropriate report generator.
 
-## Design deliverables and final submission checklist
+## Technology
 
-The assignment also expects the group to prepare and submit:
-
-- A project introduction, problem statement, objectives, scope, and functional/non-functional requirements.
-- The class diagram and ERD, updated to match the final application, plus a short OOP mapping with exact file, class, and method references.
-- Screenshots of modules, a test plan, test cases, and test results.
-- Installation instructions, a user guide, the GitHub repository URL, and an individual contribution log.
-- Complete Laravel source, migrations, seeders, tests, this README, and a sanitized `.env.example`. Never submit real `.env` credentials, secrets, or production database dumps.
-- A live demonstration and individual oral defense. Each member should understand the architecture, business rules, OOP code, and their own contribution.
-
-The supplied diagrams are in `docs/Seminarly_Class_Diagram.drawio` and `docs/Seminarly_ERD.drawio`. Keep them synchronized with source changes.
-
-## Features
-
-- Browse, search, and filter upcoming published events by event type and month.
-- View event details, speakers, schedule, venue, remaining seats, and ticket options.
-- Register for one ticket type per event; capacity, ticket inventory, registration deadlines, and duplicate registration rules are enforced transactionally.
-- Cancel a future registration and register again if the event still has space. Re-registration reactivates the registration and issues a new pass code.
-- View and print an event pass. After staff check-in, view a certificate of attendance and use the browser's print dialog to save it as PDF.
-- Staff manage events, speakers, ticket options, schedules, attendees, check-in, and reports. Admins can also manage account roles and active status.
-
-**Payment processing is not implemented.** Ticket prices are displayed in Philippine pesos, but the site does not collect payments. Check-in uses a manually entered pass code; the ticket mark is decorative and is not a camera-readable QR scanner.
-
-## Technology and requirements
-
-- PHP **8.3 or newer**
-- Laravel **13**
-- Composer
+- PHP 8.3 or newer
+- Laravel 13
 - MySQL or MariaDB
-- Node.js and npm (for Vite/Tailwind asset builds)
-- Git and GitHub for version control and individual contribution evidence
-- Laragon, XAMPP, Laravel Herd, or another local PHP/MySQL environment
+- Composer
+- Node.js and npm
+- Blade, Tailwind CSS, and Vite
+- Pest for automated tests
 
-The application uses Laravel MVC, Blade views, Eloquent models, Tailwind CSS, Vite, and Pest.
+## Installation
 
-## Run locally
+1. Install PHP, Composer, MySQL/MariaDB, Node.js, and npm.
+2. Create a local database named seminarly.
+3. From the project root, copy .env.example to .env and configure the local database connection.
+4. Install dependencies and prepare the database:
 
-1. Create a MySQL/MariaDB database named `seminarly`.
-2. Copy `.env.example` to `.env`, then configure the database connection and credentials.
-3. Install PHP dependencies, generate the app key, and create/seed the database:
+   
+   composer install
+   php artisan key:generate
+   php artisan migrate --seed
+   php artisan storage:link
+   
 
-```sh
-composer install
-php artisan key:generate
-php artisan migrate --seed
-php artisan storage:link
-```
+5. Install and build the frontend assets:
 
-4. Install and build frontend assets:
+   
+   npm install
+   npm run build
+   
 
-```sh
-npm install
-npm run build
-```
+6. Start the application:
 
-5. Start Laravel:
+   
+   php artisan serve
+   
 
-```sh
-php artisan serve
-```
+7. Open http://127.0.0.1:8000 in a browser.
 
-Open `http://127.0.0.1:8000`. With Laragon, you can also use the configured local virtual host.
+## Local sample accounts
 
-### Database commands
+The database seeder documents these local demo accounts:
 
-- `php artisan migrate` creates or updates the database structure from migration files.
-- `php artisan db:seed` adds the sample accounts, speakers, and upcoming event data, including the six additional sample events.
-- Creating or editing an event in the website writes to the database directly; it does not require another migration.
+| Role | Email | Password |
+|---|---|---|
+| Admin | admin@seminarly.local | seminarly123 |
+| Staff | staff@seminarly.local | seminarly123 |
+| Attendee | attendee@seminarly.local | seminarly123 |
 
-### Sample local accounts
+These credentials are for local development only. Do not use them in a deployed environment.
 
-The development seeder creates these accounts. These credentials are for local demonstration only; change them before any deployment.
+## Tests
 
-| Application role | Email | Password |
-| --- | --- | --- |
-| Admin | `admin@seminarly.local` | `seminarly123` |
-| Staff | `staff@seminarly.local` | `seminarly123` |
-| Attendee | `attendee@seminarly.local` | `seminarly123` |
+Run the automated test suite with:
 
-## Request paths
+php artisan test
 
-- Public event listing/detail: `routes/web.php` → `EventController` → Eloquent models → Blade event views.
-- Reservation/re-registration: `RegistrationController` → `EventRegistrationService` → `TicketIssuanceService` → registration/ticket rows; availability is checked in a transaction.
-- Door check-in: `AdminController` → `AttendanceService` → attendance/certificate rows.
-- Reports: `AdminController` → `ReportService` → a registration or attendance report generator.
+The feature tests in tests/Feature/SeminarlyBusinessRulesTest.php cover ticket capacity and duplicate-registration rules, plus one-time check-in and certificate creation.
 
-## Database design
+## Design documents
 
-Migrations implement the ERD entities: users, events, speakers, event-speaker links, event schedules, ticket types, registrations, tickets, attendances, certificates, and audit logs. A participant can have one registration per event; each registration has at most one ticket; a ticket can be checked in once and can have at most one certificate.
+Draw.io design files are in docs/:
 
-For the full academic rubric, grading criteria, and defense timing, follow the OOP Final Project Assignment issued by the course instructor.
+- Seminarly_Class_Diagram.drawio
+- Seminarly_ERD.drawio
+- uml.drawio
+
+Keep the diagrams aligned with the current application classes and database migrations. The ERD should include the optional registration payment fields added by later migrations: payment_method, payment_amount, paid_by, and paid_at.
+
+## Important security notes
+
+- Submit .env.example, not .env.
+- Never commit real credentials, keys, or other secrets.
+- Do not submit production database dumps. Use migrations and seeders to provide sample data.
+- Review .env.example before sharing it to ensure it contains no live credentials.
+
+## Useful request paths
+
+- Public event pages: routes/web.php → EventController → Eloquent models → resources/views/events
+- Registration and ticketing: RegistrationController → EventRegistrationService → TicketIssuanceService
+- Check-in and certificates: AdminController → AttendanceService
+- Reports: AdminController → ReportService → registration or attendance report generator
+- URL: http://127.0.0.1:8000 
+- Github Repo: https://github.com/ssjpsumangue-commits/OOP-EventRegistration.git
